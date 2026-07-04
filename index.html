@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Mortgage Calculator</title>
+  </head>
+  <body
+    class="min-h-screen bg-skyfield flex items-center justify-center p-4 sm:p-8"
+  >
+    <main class="w-full max-w-3xl">
+      <div
+        class="bg-white rounded-2xl shadow-xl shadow-navy/5 overflow-hidden md:grid md:grid-cols-2"
+      >
+        <!-- form panel -->
+        <section class="p-6 sm:p-8" aria-labelledby="form-heading">
+          <div class="flex items-center justify-between mb-6">
+            <h1 id="form-heading" class="text-xl font-bold text-navy">
+              Mortgage Calculator
+            </h1>
+            <button
+              type="button"
+              id="clear-all"
+              class="text-sm font-medium text-navy/60 underline underline-offset-2 rounded hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-dark transition-colors"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <form id="mortgage-form" novalidate class="space-y-5">
+            <!-- Mortgage Amount -->
+            <div>
+              <label
+                for="amount"
+                class="block text-xs font-medium text-navy/70 mb-1.5"
+              >
+                Mortgage Amount</label
+              >
+              <div
+                class="flex rounded-lg border border-slate-200 bg-skyfield/40 overflow-hidden focus-within:ring-2 focus-within:ring-lime-dark focus-within:border-lime-dark transition-shadow"
+              >
+                <span
+                  id="amount-affix"
+                  aria-hidden="true"
+                  class="flex items-center pl-3 pr-1 text-navy/60 font-medium select-none bg-skyfield transition-colors"
+                  >£</span
+                >
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  min="1"
+                  step="1"
+                  inputmode="decimal"
+                  placeholder="300,000"
+                  class="w-full bg-transparent py-2.5 pr-3 text-navy font-semibold outline-none placeholder:text-navy/30"
+                  aria-describedby="amount-error"
+                  aria-required="true"
+                />
+              </div>
+              <p
+                id="amount-error"
+                class="mt-1.5 text-xs text-rose-600 hidden"
+                role="alert"
+              ></p>
+            </div>
+            <!-- Term + Interest Rate -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="term"
+                  class="block text-xs font-medium text-navy/70 mb-1.5"
+                >
+                  Mortgage Term
+                </label>
+                <div
+                  class="flex rounded-lg border border-slate-200 bg-skyfield/40 overflow-hidden focus-within:ring-2 focus-within:ring-lime-dark focus-within:border-lime-dark transition-shadow"
+                >
+                  <input
+                    type="number"
+                    id="term"
+                    name="term"
+                    min="1"
+                    max="40"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="25"
+                    class="w-full bg-transparent py-2.5 pl-3 pr-1 text-navy font-semibold outline-none placeholder:text-navy/30"
+                    aria-describedby="term-error"
+                    aria-required="true"
+                  />
+                  <span
+                    id="term-affix"
+                    aria-hidden="true"
+                    class="flex items-center pr-3 pl-1 text-navy/50 text-sm select-none transition-colors"
+                    >years</span
+                  >
+                </div>
+                <p
+                  id="term-error"
+                  class="mt-1.5 text-xs text-rose-600 hidden"
+                  role="alert"
+                ></p>
+              </div>
+              <div>
+                <label
+                  for="rate"
+                  class="block text-xs font-medium text-navy/70 mb-1.5"
+                >
+                  Interest Rate
+                </label>
+                <div
+                  class="flex rounded-lg border border-slate-200 bg-skyfield/40 overflow-hidden focus-within:ring-2 focus-within:ring-lime-dark focus-within:border-lime-dark transition-shadow"
+                >
+                  <input
+                    type="number"
+                    id="rate"
+                    name="rate"
+                    min="0"
+                    max="25"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="5.25"
+                    class="w-full bg-transparent py-2.5 pl-3 pr-1 text-navy font-semibold outline-none placeholder:text-navy/30"
+                    aria-describedby="rate-error"
+                    aria-required="true"
+                  />
+                  <span
+                    id="rate-affix"
+                    aria-hidden="true"
+                    class="flex items-center pr-3 pl-1 text-navy/50 select-none transition-colors"
+                    >%</span
+                  >
+                </div>
+                <p
+                  id="rate-error"
+                  class="mt-1.5 text-xs text-rose-600 hidden"
+                  role="alert"
+                ></p>
+              </div>
+            </div>
+
+            <!-- Mortgage Type -->
+            <fieldset>
+              <legend class="block text-xs font-medium text-navy/70 mb-1.5">
+                Mortgage Type
+              </legend>
+              <div class="space-y-2" id="mortgage-type-group">
+                <label
+                  class="flex items-center gap-3 rounded-lg border-2 border-lime-dark bg-slate-100 px-4 py-3 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-lime-dark has-[:focus-visible]:ring-offset-2 transition-shadow"
+                >
+                  <input
+                    type="radio"
+                    name="mortgageType"
+                    value="repayment"
+                    checked
+                    class="h-4 w-4 accent-lime-dark cursor-pointer"
+                  />
+                  <span class="text-sm font-semibold text-navy">Repayment</span>
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 cursor-pointer hover:border-navy/30 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-lime-dark has-[:focus-visible]:ring-offset-2 transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="mortgageType"
+                    value="interest-only"
+                    class="h-4 w-4 accent-lime-dark cursor-pointer"
+                  />
+                  <span class="text-sm font-semibold text-navy"
+                    >Interest Only</span
+                  >
+                </label>
+              </div>
+              <p
+                id="type-error"
+                class="mt-1.5 text-xs text-rose-600 hidden"
+                role="alert"
+              ></p>
+            </fieldset>
+
+            <button
+              type="submit"
+              class="w-full flex items-center justify-center gap-2 rounded-lg bg-lime-500 py-3 font-bold text-navy hover:bg-lime-700 active:bg-lime-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 3a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6.414A1 1 0 0016.707 5.7L14.3 3.293A1 1 0 0013.586 3H4zm7 2v3H6V5h5zM6 10h8v6H6v-6z"
+                />
+              </svg>
+              Calculate Repayments
+            </button>
+          </form>
+        </section>
+
+        <!-- Result Panel -->
+        <section
+          class="bg-slate-800 text-white p-6 sm:p-8 flex flex-col md:rounded-bl-4xl md:rounded-tr-2xl md:rounded-br-2xl"
+          aria-label="Your results"
+        >
+          <!-- Empty state: visible by default -->
+          <div
+            id="results-empty"
+            class="flex-1 flex flex-col items-center justify-center text-center py-6"
+          >
+            <svg
+              viewBox="0 0 160 130"
+              class="w-36 h-auto mb-6"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect
+                x="88"
+                y="60"
+                width="46"
+                height="56"
+                rx="6"
+                fill="#D7E834"
+                stroke="#0B1C2C"
+                stroke-width="3"
+              />
+              <rect
+                x="96"
+                y="68"
+                width="30"
+                height="12"
+                rx="2"
+                fill="#0B1C2C"
+              />
+              <circle cx="100" cy="90" r="3.5" fill="#0B1C2C" />
+              <circle cx="111" cy="90" r="3.5" fill="#0B1C2C" />
+              <circle cx="122" cy="90" r="3.5" fill="#0B1C2C" />
+              <circle cx="100" cy="101" r="3.5" fill="#0B1C2C" />
+              <circle cx="111" cy="101" r="3.5" fill="#0B1C2C" />
+              <circle cx="122" cy="101" r="3.5" fill="#0B1C2C" />
+              <rect
+                x="24"
+                y="26"
+                width="62"
+                height="82"
+                rx="5"
+                fill="#FFFFFF"
+                stroke="#0B1C2C"
+                stroke-width="3"
+              />
+              <line
+                x1="34"
+                y1="44"
+                x2="76"
+                y2="44"
+                stroke="#0B1C2C"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <line
+                x1="34"
+                y1="56"
+                x2="76"
+                y2="56"
+                stroke="#0B1C2C"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <line
+                x1="34"
+                y1="68"
+                x2="60"
+                y2="68"
+                stroke="#0B1C2C"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <text
+                x="34"
+                y="94"
+                font-family="Inter, sans-serif"
+                font-weight="800"
+                font-size="16"
+                fill="#0B1C2C"
+              >
+                =$$$
+              </text>
+              <rect
+                x="70"
+                y="8"
+                width="10"
+                height="46"
+                rx="4"
+                fill="#0B1C2C"
+                transform="rotate(28 75 31)"
+              />
+              <rect
+                x="104"
+                y="18"
+                width="42"
+                height="26"
+                rx="4"
+                fill="#D7E834"
+                stroke="#0B1C2C"
+                stroke-width="3"
+                transform="rotate(-10 125 31)"
+              />
+              <circle
+                cx="125"
+                cy="31"
+                r="7"
+                fill="#0B1C2C"
+                transform="rotate(-10 125 31)"
+              />
+              <circle
+                cx="34"
+                cy="112"
+                r="12"
+                fill="#D7E834"
+                stroke="#0B1C2C"
+                stroke-width="3"
+              />
+              <text
+                x="34"
+                y="117"
+                font-family="Inter, sans-serif"
+                font-weight="800"
+                font-size="12"
+                fill="#0B1C2C"
+                text-anchor="middle"
+              >
+                £
+              </text>
+            </svg>
+            <h2 class="text-lg font-bold mb-2">Results shown here</h2>
+            <p class="text-sm text-white/60 leading-relaxed max-w-[26ch]">
+              Complete the form and click "Calculate Repayments" to see what
+              your monthly repayments would be.
+            </p>
+          </div>
+
+          <!-- Results state: hidden by default -->
+          <div
+            id="results-content"
+            class="hidden flex-1 flex flex-col"
+            aria-live="polite"
+          >
+            <h2 class="text-lg font-bold mb-2">Your results</h2>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Your results are shown below based on the information you
+              provided. To adjust the results, edit the form and click
+              "Calculate Repayments" again.
+            </p>
+            <div class="bg-slate-900 px-4 rounded-xl mt-6">
+              <hr class="border-lime-500 mb-6" />
+              <div class="mb-6">
+                <p class="text-xs text-white/60 mb-1">
+                  Your monthly repayments
+                </p>
+                <p
+                  id="monthly-result"
+                  class="text-3xl sm:text-4xl font-extrabold text-lime-500"
+                >
+                  £0.00
+                </p>
+              </div>
+              <hr class="border-white/60 mb-6" />
+              <div>
+                <p class="text-xs text-white/60 mb-1">
+                  Total you'll repay over the term
+                </p>
+                <p id="total-result" class="text-xl font-bold">£0.00</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
